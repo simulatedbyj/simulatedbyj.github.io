@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julia — simulated by J</title>
+<meta name="description" content="Julia, film-look photographer, mobile videographer and designer in Kota Kinabalu, Sabah. Convocation, engagement, wedding, birthday and event shoots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   calm, warm, airy: a photographer who lets the pictures talk
+IDEA    a strip of film negatives and a contact sheet laid on a white table
+PICTURE her own frames in a drifting film strip; the work grid is the rest of the page
+COLOUR  white ground, soft charcoal ink, one deep film-teal field, a blush support band
+TYPE    Instrument Serif for names and titles, Manrope for everything else
+LAYOUT  name and intro, full-bleed film strip, then work, films, design, contact
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121313);--ink:light-dark(#1d1d1b,#ecebe7);--soft:light-dark(#6b6a66,#a3a19b);
+  --line:light-dark(#e6e3dd,#2b2c2c);--teal:#1f4e52;--teal-ink:#e9f1ef;--blush:light-dark(#f4e6e1,#2a2120);
+  --card:light-dark(#f6f4f0,#1b1c1c);--film:#151515;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.tex{position:relative;isolation:isolate}
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grain);opacity:.55;pointer-events:none;mix-blend-mode:multiply}
+:root[data-theme=dark] .tex::before{mix-blend-mode:screen;opacity:.12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tex::before{mix-blend-mode:screen;opacity:.12}}
+.about{background:var(--blush);--line:light-dark(#dcc6bf,#3a2e2c)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.4vw,3.3rem)}
+h2 em,h1 em{font-style:italic}
+.lede{color:var(--soft);max-width:38em;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 1.3em;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.mark{font-family:var(--serif);font-size:1.45rem;text-decoration:none;white-space:nowrap}
+.mark i{font-style:italic}
+.top nav{display:flex;gap:1.6rem;font-size:.92rem}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:40px;font-size:.88rem}
+@media(max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(28px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem 4rem;align-items:end}
+.hero h1{font-size:clamp(4.6rem,15vw,11rem);line-height:.86;letter-spacing:-.02em}
+.hero h1 small{display:block;font-size:.26em;letter-spacing:0;margin-top:.6em;color:var(--soft)}
+.hero .side p{margin-bottom:1.4rem}
+.hero .where{display:flex;align-items:center;gap:.5em;color:var(--soft);font-size:.92rem;margin-bottom:1.4rem}
+.hero .row{display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* film strip */
+.strip{background:var(--film);padding:18px 0;position:relative;overflow:hidden}
+.strip::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.18;mix-blend-mode:screen;pointer-events:none;z-index:2}
+.frame{overflow:hidden;border-radius:2px}
+.frame::after{content:"";position:absolute;inset:-20%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,40%),#fffdf6 0,rgba(255,250,236,.85) 12%,rgba(255,240,215,.35) 34%,transparent 64%)}
+.frame.flash::after{animation:flash 1.4s ease-out}
+.frame.flash img{animation:pop 1.4s ease-out}
+@keyframes flash{0%{opacity:0}6%{opacity:.8}30%{opacity:.35}100%{opacity:0}}
+@keyframes pop{0%{filter:none}6%{filter:brightness(1.3) contrast(.9)}100%{filter:none}}
+.reel{display:flex;gap:12px;width:max-content;animation:drift 70s linear infinite}
+.strip:hover .reel{animation-play-state:paused}
+.frame{position:relative;height:clamp(220px,34vw,380px);flex:none}
+.frame img{height:100%;width:auto;border-radius:2px}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* about + services */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 5rem}
+.about h2{margin-bottom:1.2rem}
+.hello{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem}.hello h2{margin:0}
+.avatar{width:clamp(88px,10vw,118px);aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--bg);box-shadow:0 10px 26px -12px rgba(60,40,30,.45)}
+.about p+p{margin-top:1rem}
+.svc{list-style:none;border-top:1px solid var(--line)}
+.svc li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line)}
+.svc b{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.1}
+.svc span{color:var(--soft);font-size:.9rem;text-align:right}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);font-size:.9rem;color:var(--soft);transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{columns:3 280px;column-gap:14px}
+.ph{break-inside:avoid;margin-bottom:14px;display:block;width:100%;position:relative;overflow:hidden;border-radius:4px;background:var(--card)}
+.ph img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+.ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#1d1d1b;font-size:.78rem;padding:.2rem .6rem;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.ph:hover figcaption,.ph:focus-visible figcaption{opacity:1;transform:none}
+.ph.hide{display:none}
+
+/* films */
+.films{background:var(--card)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.film{text-decoration:none;display:block}
+.film .th{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#000}
+.film .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.film:hover .th img{transform:scale(1.04)}
+.film .th::after{content:"";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;
+  background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231d1d1b'/%3E%3C/svg%3E") center/26px no-repeat}
+.film h3{font-size:1.45rem;margin-top:.8rem}
+.film p{color:var(--soft);font-size:.9rem}
+
+/* design */
+.client{display:flex;gap:1rem;align-items:center;margin:.8rem 0 2.4rem;color:var(--soft);font-size:.95rem;flex-wrap:wrap}
+.client b{color:var(--ink);font-weight:600}
+.feature{display:grid;grid-template-columns:minmax(0,.714fr) minmax(0,.5625fr) minmax(0,1.7fr);gap:18px;margin-bottom:18px;align-items:start}
+.feature .wide{align-self:end}
+.tile{background:var(--card);border-radius:4px;overflow:hidden;position:relative}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.93);color:#1d1d1b;font-size:.82rem;padding:.45rem .75rem;border-radius:8px;max-width:max-content}
+.stack{display:grid;gap:18px;grid-template-rows:auto auto}
+.posts{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.posts button:first-child{grid-row:span 2}.posts button:first-child img{height:100%;object-fit:cover}
+.posts button{display:block;border-radius:4px;overflow:hidden;transition:transform .25s}
+.posts button:hover{transform:translateY(-3px)}
+.duo{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:18px}
+.duo .txt{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:.8rem}
+.duo .txt h3{font-size:1.8rem}
+.duo .txt p{color:var(--soft);font-size:.95rem}
+@media(max-width:860px){.feature{grid-template-columns:minmax(0,.714fr) minmax(0,.5625fr)}.feature .wide{grid-column:1/-1}.duo{grid-template-columns:1fr}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.posts button:first-child{grid-row:auto;grid-column:1/-1}}
+
+/* contact */
+.contact{background:radial-gradient(120% 90% at 100% 0%,rgba(255,214,170,.16),transparent 55%),var(--teal);color:var(--teal-ink)}
+.contact.tex::before{mix-blend-mode:screen;opacity:.14}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 5rem;align-items:center}
+.contact h2{font-size:clamp(2.8rem,6.5vw,5.4rem)}
+.contact .lede{color:#b9d0cc;margin-top:1rem}
+.links{list-style:none;border-top:1px solid rgba(233,241,239,.25)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(233,241,239,.25);text-decoration:none}
+.links a:hover b{text-decoration:underline;text-underline-offset:4px}
+.links span{color:#b9d0cc;font-size:.9rem}
+.links b{font-weight:600;overflow-wrap:anywhere;text-align:right}
+.contact .btn{background:var(--teal-ink);color:var(--teal);margin-top:1.8rem}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+footer{padding:28px 0;font-size:.85rem;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(12,12,12,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+.lb .meta{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#ddd;font-size:.88rem}
+.lb .meta a{color:#fff;margin-left:.6em}
+.lb .x,.lb .pv,.lb .nx{position:absolute;color:#fff;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);font-size:1.4rem;display:grid;place-items:center}
+.lb .x{top:12px;right:12px}.lb .pv{left:10px;top:50%;translate:0 -50%}.lb .nx{right:10px;top:50%;translate:0 -50%}
+@media(max-width:600px){.lb{padding:60px 10px 70px}.lb .pv,.lb .nx{top:auto;bottom:10px;translate:none}}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reel{animation:none}.frame.flash::after,.frame.flash img{animation:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">simulated <i>by</i> J</a>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Photography</a><a href="#films">Films</a><a href="#design">Design</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="https://ig.me/m/simulatedbyj" target="_blank" rel="noopener">Book a shoot</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Julia<small><em>film-look photographer</em> &amp; designer</small></h1>
+    <div class="side">
+      <p class="where"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kota Kinabalu, Sabah &amp; beyond</p>
+      <p>I shoot convocations, engagements, weddings, birthdays and custom events on Fujifilm, for photos that feel like film: warm, honest and a little nostalgic. I also make mobile films and design for brands.</p>
+      <div class="row">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn ghost" href="https://ig.me/m/simulatedbyj" target="_blank" rel="noopener">Message me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="A strip of Julia's photographs"><div class="reel" id="reel"></div></div>
+
+<section class="band about tex" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <div class="hello"><img class="avatar" src="img/julia-profile.jpg" alt="Julia, smiling in a cream headscarf"><h2>Hi, I’m <em>Julia</em>.</h2></div>
+      <p>I’m a photographer based in Kota Kinabalu. I work with a Fujifilm camera and its film simulations, which is where the name <em>simulated by J</em> comes from.</p>
+      <p>I like natural light, real moments and small details: hands, rings, the light in a hallway. Alongside photography I make short mobile films through <a href="https://www.instagram.com/jalanjournal.my/" target="_blank" rel="noopener">@jalanjournal.my</a>, and I design social media and print for local businesses.</p>
+    </div>
+    <ul class="svc rv" aria-label="Services">
+      <li><b>Convocation</b><span>pre-convo &amp; graduation day</span></li>
+      <li><b>Engagement &amp; wedding</b><span>photos and short films</span></li>
+      <li><b>Birthdays &amp; events</b><span>custom event shoots</span></li>
+      <li><b>Mobile videography</b><span>reels and highlight films</span></li>
+      <li><b>Design</b><span>social posts, posters, billboards</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Photography</h2><p class="lede">A few favourite frames. Tap any photo to see it large.</p></div>
+      <div class="chips" role="group" aria-label="Filter photos">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="convo" aria-pressed="false">Convocation</button>
+        <button class="chip" data-f="love" aria-pressed="false">Engagement &amp; wedding</button>
+        <button class="chip" data-f="people" aria-pressed="false">Portraits</button>
+        <button class="chip" data-f="places" aria-pressed="false">Places &amp; cafés</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band films tex" id="films">
+  <div class="wrap">
+    <div class="head"><div><h2>Films</h2><p class="lede">Short engagement and wedding films, shot on mobile. They open on Instagram.</p></div></div>
+    <div class="fgrid" id="films-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="design">
+  <div class="wrap">
+    <h2>Design</h2>
+    <p class="client"><b>1901 Best Franks Forever · Centre Point Sabah</b> Opening campaign and ongoing social media for a frankfurter outlet at Food Eden, Level 5.</p>
+
+    <div class="feature rv">
+      <button class="tile" data-lb="d-billboard" aria-label="Open the billboard design" style="aspect-ratio:530/742"><img src="img/d-billboard.jpg" alt="Now Open poster for 1901 at Centre Point Sabah, with four hot dogs and opening hours" loading="lazy"></button>
+      <div class="tile" style="aspect-ratio:9/16"><video src="img/launch.mp4" poster="img/launch-poster.jpg" controls playsinline preload="none" aria-label="Video from the outlet's opening day"></video></div>
+      <button class="tile wide" data-lb="d-billboard-live" aria-label="Open the photo of the billboard" style="aspect-ratio:1080/634"><img src="img/d-billboard-live.jpg" alt="The Now Open design playing on a large outdoor digital billboard" loading="lazy"><span class="cap">The design live on a digital billboard in Kota Kinabalu</span></button>
+    </div>
+
+    <div class="posts rv" id="posts"></div>
+
+    <div class="duo rv">
+      <div class="tile txt"><h3>Content calendar</h3><p>A monthly plan for TikTok and Instagram: feed posts, story updates, promotional posters and short videos, mapped day by day around Ramadan, Hari Raya and in-store promotions.</p></div>
+      <button class="tile" data-lb="d-calendar" aria-label="Open the content calendar"><img src="img/d-calendar.jpg" alt="March 2025 monthly content calendar for 1901" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="band contact tex" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s plan <em>your</em> shoot.</h2>
+      <p class="lede">Send me a message on Instagram with the date, place and what you have in mind. I’m based in Kota Kinabalu and happy to travel.</p>
+      <a class="btn" href="https://ig.me/m/simulatedbyj" target="_blank" rel="noopener">Message on Instagram</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/simulatedbyj/" target="_blank" rel="noopener"><span>Instagram</span><b>@simulatedbyj</b></a></li>
+      <li id="waRow" hidden><a id="waLink" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><b>Chat on WhatsApp</b></a></li>
+      <li><a href="https://www.threads.com/@simulatedbyj" target="_blank" rel="noopener"><span>Threads</span><b>@simulatedbyj</b></a></li>
+      <li><a href="https://www.instagram.com/jalanjournal.my/" target="_blank" rel="noopener"><span>Mobile videography</span><b>@jalanjournal.my</b></a></li>
+      <li><a href="#contact"><span>Based in</span><b>Kota Kinabalu, Sabah</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Julia · simulated by J</span><span>All photographs and designs by Julia</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="pv" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nx" aria-label="Next">›</button>
+  <p class="meta" id="lbMeta"></p>
+</div>
+
+<script>
+{
+const IG='https://www.instagram.com/';
+const WHATSAPP='60146700230';
+if(WHATSAPP){waLink.href='https://wa.me/'+WHATSAPP;waRow.hidden=false}
+const PHOTOS=[
+ {f:'convo-library',c:'convo',t:'Convocation, in the law library',p:'p/DaDR3T_D2pO'},
+ {f:'dua-hati',c:'love',t:'Dua Hati, Satu Janji',p:'p/DWjcbMFD72j'},
+ {f:'convo-trio',c:'convo',t:'Convocation night with friends',p:'p/DYoPrTHj6zg'},
+ {f:'tamu-dulu-dulu',c:'places',t:'Tamu Dulu-Dulu',p:'p/DOEPdguj1Sp'},
+ {f:'convo-mosaic',c:'convo',t:'Convocation portrait',p:'p/DQ_eONkj91Y'},
+ {f:'eva-ian',c:'love',t:'Eva & Ian, engagement day',p:'p/DfgQ2o7n8Ko'},
+ {f:'convo-portrait',c:'convo',t:'Graduation day',p:'p/DYjqJIllhcS'},
+ {f:'cafe-oak-street',c:'places',t:'Every café has a soul',p:'p/DNavw7OvjBq'},
+ {f:'convo-sunlight',c:'convo',t:'The sun as a natural filter',p:'p/DQ1uaLgD22a'},
+ {f:'portrait-bench',c:'people',t:'Portraits',p:'p/DOxgsqMDxy4'},
+ {f:'convo-stairs',c:'convo',t:'Pre-convo on the stairs',p:'p/DPtabz2D3wt'},
+ {f:'cafe-lived-in',c:'places',t:'A café that feels lived-in',p:'p/DNyCEeU3n5p'},
+ {f:'balconies',c:'places',t:'Afternoon light',p:'p/DNQQQf5PtsM'}
+];
+const FILMS=[
+ {f:'reel-eva-ian',t:'Eva & Ian',d:'Engagement day · 10.10.26',p:'reel/DfgtLLrPNKo'},
+ {f:'reel-rusyaidi-ain',t:'Rusyaidi & Ain',d:'Engagement film highlight · 20.12.25',p:'reel/DS4GlWcAOdj'},
+ {f:'reel-arsyad-azlin-1',t:'Arsyad & Azlin',d:'Ceremonial wedding film · 25.10.25',p:'reel/DQwh8SjAL7T'},
+ {f:'reel-arsyad-azlin-2',t:'Arsyad & Azlin',d:'Wedding film · 25.10.25',p:'reel/DQvoLCVDzAd'}
+];
+const POSTS=[
+ {f:'d-opening',t:'Official opening announcement'},
+ {f:'d-b1f1',t:'Opening promotion: buy 1 free 1'},
+ {f:'d-19off',t:'Monthly 19% off day'},
+ {f:'d-find-us',t:'How to find us: floor map'},
+ {f:'d-raya',t:'Hari Raya Aidilfitri greeting poster'}
+];
+const STRIP=['convo-library','dua-hati','tamu-dulu-dulu','convo-mosaic','cafe-oak-street','convo-stairs','eva-ian','balconies','convo-sunlight'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const frames=STRIP.map((f,i)=>`<div class="frame"><img src="img/${f}.jpg" alt="" loading="${i<4?'eager':'lazy'}"></div>`).join('');
+document.getElementById('reel').innerHTML=frames+frames;
+
+document.getElementById('grid').innerHTML=PHOTOS.map((p,i)=>`<button class="ph" data-c="${p.c}" data-i="${i}" aria-label="Open ${esc(p.t)}"><img src="img/${p.f}.jpg" alt="${esc(p.t)}" loading="lazy"><figcaption>${esc(p.t)}</figcaption></button>`).join('');
+document.getElementById('films-grid').innerHTML=FILMS.map(v=>`<a class="film rv" href="${IG}${v.p}/" target="_blank" rel="noopener"><div class="th"><img src="img/${v.f}.jpg" alt="" loading="lazy"></div><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></a>`).join('');
+const posts=document.getElementById('posts');
+posts.innerHTML=[POSTS[4],...POSTS.slice(0,4)].map(p=>`<button data-lb="${p.f}" aria-label="Open ${esc(p.t)}"><img src="img/${p.f}.jpg" alt="${esc(p.t)}" loading="lazy"></button>`).join('');
+
+/* filters */
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(b=>b.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.ph').forEach(el=>el.classList.toggle('hide',b.dataset.f!=='all'&&el.dataset.c!==b.dataset.f));
+}));
+
+/* lightbox: one list for photos, one for design */
+const DESIGN=[{f:'d-billboard',t:'Now Open poster for the digital billboard'},{f:'d-billboard-live',t:'The design live on the billboard'},...POSTS,{f:'d-calendar',t:'Monthly content calendar'}];
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lm=document.getElementById('lbMeta');
+let list=[],idx=0,last=null;
+function show(){const it=list[idx];li.src=`img/${it.f}.jpg`;li.alt=it.t;
+  lm.innerHTML=esc(it.t)+(it.p?`<a href="${IG}${it.p}/" target="_blank" rel="noopener">View on Instagram ↗</a>`:'')+` <span style="opacity:.6;margin-left:.6em">${idx+1} / ${list.length}</span>`}
+function open(l,i){list=l;idx=i;last=document.activeElement;show();lb.classList.add('on');lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');last&&last.focus()}
+function step(d){idx=(idx+d+list.length)%list.length;show()}
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;
+  const vis=PHOTOS.filter((p,i)=>!document.querySelector(`.ph[data-i="${i}"]`).classList.contains('hide'));
+  open(vis,vis.indexOf(PHOTOS[+b.dataset.i]))});
+document.getElementById('design').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;
+  open(DESIGN,DESIGN.findIndex(d=>d.f===b.dataset.lb))});
+lb.querySelector('.x').addEventListener('click',close);
+lb.querySelector('.pv').addEventListener('click',()=>step(-1));
+lb.querySelector('.nx').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* camera flashes: one soft pulse at a time, every few seconds */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const fl=()=>{const vis=[...document.querySelectorAll('.frame')].filter(f=>{const r=f.getBoundingClientRect();return r.right>0&&r.left<innerWidth});
+    if(vis.length){const f=vis[Math.floor(Math.random()*vis.length)];f.style.setProperty('--fx',(25+Math.random()*50)+'%');f.style.setProperty('--fy',(20+Math.random()*40)+'%');
+      f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
+    setTimeout(fl,3200+Math.random()*2800)};
+  setTimeout(fl,1800);
+}
+/* gentle reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
